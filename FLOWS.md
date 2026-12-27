@@ -137,3 +137,42 @@ Saved: [json](examples/watchlist.json), [png](examples/watchlist.png), [html](ex
 These are synthetic values under real FRED ids, not FRED readings.
 
 Saved: [json](examples/macro.json), [png](examples/macro.png)
+
+## Video walkthrough
+
+[![Overview page, first frame of the walkthrough](examples/walkthrough-poster.png)](examples/walkthrough.mp4)
+
+[examples/walkthrough.mp4](examples/walkthrough.mp4) is a continuous 63-second recording of the running app in a phone-sized window (390×844, saved at 780×1688). H.264, 30 frames per second, 3.8 MB, no sound.
+
+| Time | Screen | What happens |
+|---|---|---|
+| 0:00 | Overview | Index tiles, then a pause on the risk gauge (63, Constructive) and its components |
+| 0:11 | Breadth | Current shares, then the one-year chart and sectors |
+| 0:21 | Screener | Runs "1-month change above 5%": 5 of 40 stocks match |
+| 0:32 | Stock page | Goes to NVDA, taps the chart to read a day, switches to 3M, shows distance to levels |
+| 0:48 | Watchlist | Starts empty, adds NVDA and JPM |
+| 0:59 | Reload | Reloads the page; both tickers are still there |
+
+The caption bar at the bottom and the yellow tap dot are added by the recording script. They are not part of the app. The screener's dropdown changes without showing its list, because a headless browser does not draw native dropdowns.
+
+### Record it again
+
+You need Python 3.10+, Node 18+ and `ffmpeg` with H.264 support. Install Playwright once, from the repo folder:
+
+```bash
+npm install --no-save playwright@1.63.0
+```
+
+```bash
+npx playwright install chromium
+```
+
+Then record. The script starts and stops `app.py` itself, on port 8765:
+
+```bash
+node scripts/record_walkthrough.js
+```
+
+It takes about 80 seconds and rewrites the video and `examples/walkthrough-poster.png`. It stops with an error if a step fails, the page logs a script error, or the watchlist does not survive the reload.
+
+The script drives the app with Playwright but saves frames from Chromium's own screencast and encodes them with `ffmpeg`. Playwright's built-in recorder only saves WebM.

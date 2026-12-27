@@ -22,6 +22,8 @@ python3 -m unittest tests/test_app.py
 
 `node scripts/capture_examples.js` drives the running app in a phone-sized browser, checks each flow and rewrites `examples/`. It needs Playwright. The app does not.
 
+There is a [63-second video walkthrough](examples/walkthrough.mp4). `FLOWS.md` has the steps to record it again.
+
 ## Architecture
 
 ```
