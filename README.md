@@ -17,12 +17,16 @@ There is no login, so anyone on your network can open the app while it runs. To 
 ## Test
 
 ```bash
-python3 -m unittest tests/test_app.py
+python3 -m unittest discover tests
 ```
 
 `node scripts/capture_examples.js` drives the running app in a phone-sized browser, checks each flow and rewrites `examples/`. It needs Playwright. The app does not.
 
 There is a [63-second video walkthrough](examples/walkthrough.mp4). `FLOWS.md` has the steps to record it again.
+
+## Static version, no server
+
+`static-export/` is the same app with the calculations done in the browser. Upload that folder to any static host, or open `static-export/index.html` on a computer. After changing `static/`, `data/sample/` or `terminal/analytics.py`, refresh it as described in [static-export/README.md](static-export/README.md).
 
 ## Architecture
 
