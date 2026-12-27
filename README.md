@@ -28,6 +28,12 @@ There is a [63-second video walkthrough](examples/walkthrough.mp4). `FLOWS.md` h
 
 `static-export/` is the same app with the calculations done in the browser. Upload that folder to any static host, or open `static-export/index.html` on a computer. After changing `static/`, `data/sample/` or `terminal/analytics.py`, refresh it as described in [static-export/README.md](static-export/README.md).
 
+### GitHub Pages
+
+Site address: https://satviksachdev7.github.io/wall-street-terminal/
+
+`.github/workflows/pages.yml` publishes `static-export/` on every push to `main`. It needs one setting, made once: in the repository's **Settings > Pages**, set **Source** to **GitHub Actions**. If a deployment ran before that, run it again from the **Actions** tab. The workflow publishes the committed files and does not rebuild them, so refresh the export before you push.
+
 ## Architecture
 
 ```
