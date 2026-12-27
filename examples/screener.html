@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111418">
+<meta name="robots" content="noindex">
+<title>Screener | Wall Street Terminal</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 12l4-5 3 3 6-8' fill='none' stroke='%23e0a526' stroke-width='2'/%3E%3C/svg%3E">
+
+<style>:root {
+  color-scheme: dark;
+  --page: #111418; --surface: #191c21; --raised: #23272e; --line: #30353d;
+  --text: #ecebe6; --muted: #a3a8b0; --amber: #e8ab2e;
+  --s1: #338ced; --s2: #e76624; --s3: #00a888;
+  --up: #3fc454; --down: #f37a7a;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text); font: 15px/1.45 var(--sans); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+main:focus { outline: none; }
+h1 { font-size: 22px; margin: 0; line-height: 1.25; }
+h2 { font-size: 15px; margin: 0 0 10px; }
+.muted { color: var(--muted); } .small { font-size: 13px; }
+.up { color: var(--up); } .down { color: var(--down); }
+
+header { display: flex; align-items: center; gap: 8px 20px; flex-wrap: wrap; padding: 10px 16px 0; background: var(--surface); }
+.brand { font-weight: 650; color: var(--amber); text-decoration: none; white-space: nowrap; }
+#jump { margin-left: auto; }
+nav { display: flex; order: 3; width: 100%; border-bottom: 1px solid var(--line); margin: 0 -16px; padding: 0 8px; width: calc(100% + 32px); }
+nav a { padding: 11px 10px; text-decoration: none; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+nav a[aria-current] { color: var(--text); border-color: var(--amber); }
+
+input, select, button { font: inherit; font-size: 16px; color: var(--text); background: var(--raised); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; min-height: 42px; }
+#jump-input { width: 138px; min-height: 36px; padding: 5px 10px; }
+button { cursor: pointer; }
+button:hover { border-color: var(--muted); }
+button.primary { background: var(--amber); border-color: var(--amber); color: #17130a; font-weight: 600; }
+
+#macro { display: flex; overflow-x: auto; background: var(--surface); border-bottom: 1px solid var(--line); }
+.macro { flex: 1 0 auto; padding: 8px 16px; border-right: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.macro b { font-size: 17px; margin-right: 6px; }
+.macro div { white-space: nowrap; }
+#source { margin: 0; padding: 6px 16px; font-size: 13px; color: var(--muted); }
+#source.synthetic { color: var(--amber); }
+
+main { max-width: 1160px; margin: 0 auto; padding: 14px 16px 48px; }
+main.loading { opacity: .5; }
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-bottom: 14px; }
+.head .right { margin-left: auto; }
+.grid { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+.card { background: var(--surface); border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; min-width: 0; }
+.grid > .card { margin: 0; } .grid { margin-bottom: 14px; }
+.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tile { text-decoration: none; display: block; }
+a.tile:hover { background: var(--raised); }
+.tile .value { font-size: 23px; font-weight: 600; line-height: 1.3; }
+.tile svg { display: block; width: 100%; height: 34px; margin-top: 6px; }
+
+.score { display: flex; align-items: baseline; gap: 12px; }
+.score .value { font-size: 52px; font-weight: 650; line-height: 1.05; }
+.score .label { font-size: 19px; }
+.meter { position: relative; height: 10px; border-radius: 5px; background: #0f3767; margin: 12px 0 4px; }
+.meter i { position: absolute; inset: 0 auto 0 0; background: var(--s1); border-radius: 5px; }
+.ends { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); }
+.bar { height: 6px; border-radius: 3px; background: #0f3767; min-width: 48px; }
+.bar i { display: block; height: 100%; background: var(--s1); border-radius: 3px; }
+
+.scroll { overflow-x: auto; margin: 0 -16px; padding: 0 16px; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 8px 0 8px 14px; border-top: 1px solid var(--line); white-space: nowrap; }
+thead th { color: var(--muted); font-weight: 500; font-size: 13px; border-top: 0; vertical-align: bottom; }
+th:first-child, td:first-child { text-align: left; padding-left: 0; }
+.wrap { white-space: normal; min-width: 90px; }
+thead th.wrap { max-width: 120px; }
+td .sym { font-weight: 600; text-decoration-color: var(--muted); text-underline-offset: 3px; display: inline-block; padding: 3px 0; }
+tbody tr:hover { background: var(--raised); }
+td button { min-height: 34px; padding: 3px 10px; font-size: 14px; }
+
+form.rule { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+form.rule label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+form.rule input { width: 110px; }
+.ranges { display: flex; gap: 6px; margin-bottom: 8px; }
+.ranges button { min-height: 36px; padding: 4px 12px; font-size: 14px; }
+.ranges button[aria-pressed=true] { background: var(--text); border-color: var(--text); color: var(--page); }
+
+.chart { position: relative; touch-action: pan-y; }
+.chart svg { display: block; width: 100%; overflow: visible; }
+.chart text { fill: var(--muted); font: 12px var(--sans); font-variant-numeric: tabular-nums; }
+.gridline { stroke: var(--line); }
+.cross { stroke: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+.key { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+.tip { position: absolute; top: 4px; pointer-events: none; background: var(--raised); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tip[hidden] { display: none; }
+details { margin-top: 10px; } summary { cursor: pointer; color: var(--muted); font-size: 13px; padding: 6px 0; }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; margin: 0; }
+.stats div { display: flex; justify-content: space-between; gap: 8px; border-top: 1px solid var(--line); padding: 7px 0; }
+.stats dt { color: var(--muted); } .stats dd { margin: 0; font-variant-numeric: tabular-nums; }
+.error { border-left: 3px solid var(--down); }
+
+@media (max-width: 480px) {
+  .stats { grid-template-columns: minmax(0, 1fr); }
+  .macro { flex: 1 1 0; min-width: 84px; padding: 8px 4px 8px 10px; }
+  .macro b { font-size: 16px; margin: 0; } .macro .small { font-size: 12px; }
+  .wide { display: none; }
+  th, td { padding-left: 10px; font-size: 14px; }
+  .head .right { margin-left: 0; }
+}
+@media (min-width: 760px) {
+  .four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+</style></head>
+<body>
+<header>
+  <a class="brand" href="#/">Wall Street Terminal</a>
+  <form id="jump" role="search">
+    <input id="jump-input" list="tickers" placeholder="Go to ticker" aria-label="Go to ticker" autocomplete="off" autocapitalize="characters" spellcheck="false" style="">
+    
+  </form>
+  <nav aria-label="Pages">
+    <a href="#/" data-page="">Overview</a><a href="#/breadth" data-page="breadth">Breadth</a><a href="#/screener" data-page="screener" aria-current="page">Screener</a><a href="#/watchlist" data-page="watchlist">Watchlist</a>
+  </nav>
+</header>
+<section id="macro" aria-label="Macro series"><div class="macro" title="FRED series FEDFUNDS"><div class="muted small">Fed funds</div>
+    <div><b>3.14%</b></div><div class="muted small">−0.13 in 1 mo</div>
+    <div class="muted small">Nov 2026</div></div><div class="macro" title="FRED series DGS2"><div class="muted small">2Y Treasury</div>
+    <div><b>3.49%</b></div><div class="muted small">+0.13 in 1 mo</div>
+    <div class="muted small">Dec 24</div></div><div class="macro" title="FRED series DGS10"><div class="muted small">10Y Treasury</div>
+    <div><b>4.16%</b></div><div class="muted small">+0.03 in 1 mo</div>
+    <div class="muted small">Dec 24</div></div><div class="macro" title="FRED series CPIAUCSL"><div class="muted small">CPI, YoY</div>
+    <div><b>2.55%</b></div><div class="muted small">+0.03 in 1 mo</div>
+    <div class="muted small">Nov 2026</div></div></section>
+<p id="source" class="synthetic">Synthetic sample data, not real market prices</p>
+<main id="main" tabindex="-1" class="">
+    <div class="head"><h1>Screener</h1></div>
+    <form class="card rule" id="rule">
+      <label>Measure<select name="field"><option value="dist_sma20">Price vs 20-day average</option><option value="dist_sma50">Price vs 50-day average</option><option value="dist_sma200">Price vs 200-day average</option><option value="chg_1d">1-day change</option><option value="chg_5d">5-day change</option><option value="chg_21d" selected="">1-month change (21 days)</option><option value="volume">Volume</option><option value="rel_volume">Volume vs prior 20-day average</option></select></label>
+      <label>Is<select name="op"><option selected="">above</option><option>below</option></select></label>
+      <label><span>Value (<span id="unit">%</span>)</span><input name="value" type="number" step="any" required="" value="5" style=""></label>
+      <button class="primary">Run screen</button></form>
+    <div class="card"><h2>5 of 40 stocks match</h2>
+      <p class="muted small" style="margin:-6px 0 8px">1-month change (21 days) above 5%. Close, Dec 24, 2026</p>
+      <div class="scroll"><table><thead><tr><th>Stock</th><th class="wrap">1-month change (21 days)</th><th>Price</th><th>1-day</th><th class="wide">Volume</th></tr></thead><tbody>
+      <tr><td class="wrap"><a class="sym" href="#/stock/INTC">INTC</a><div class="muted small">Intel</div></td><td><span class="up">+27.16%</span></td><td>36.89</td><td><span class="up">+2.19%</span></td><td class="wide">35.8M</td></tr><tr><td class="wrap"><a class="sym" href="#/stock/META">META</a><div class="muted small">Meta Platforms</div></td><td><span class="up">+19.97%</span></td><td>664.59</td><td><span class="up">+1.58%</span></td><td class="wide">9.8M</td></tr><tr><td class="wrap"><a class="sym" href="#/stock/LIN">LIN</a><div class="muted small">Linde</div></td><td><span class="up">+6.40%</span></td><td>425.81</td><td><span class="up">+1.84%</span></td><td class="wide">1.3M</td></tr><tr><td class="wrap"><a class="sym" href="#/stock/GS">GS</a><div class="muted small">Goldman Sachs</div></td><td><span class="up">+5.38%</span></td><td>899.22</td><td><span class="down">−0.11%</span></td><td class="wide">0.7M</td></tr><tr><td class="wrap"><a class="sym" href="#/stock/CVX">CVX</a><div class="muted small">Chevron</div></td><td><span class="up">+5.36%</span></td><td>149.90</td><td><span class="down">−0.51%</span></td><td class="wide">3.2M</td></tr></tbody></table></div></div></main>
+
+
+
+
+</body></html>

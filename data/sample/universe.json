@@ -1,0 +1,266 @@
+[
+ {
+  "symbol": "SPY",
+  "name": "SPDR S&P 500 ETF",
+  "sector": "Index ETF",
+  "kind": "etf"
+ },
+ {
+  "symbol": "QQQ",
+  "name": "Invesco QQQ Trust",
+  "sector": "Index ETF",
+  "kind": "etf"
+ },
+ {
+  "symbol": "IWM",
+  "name": "iShares Russell 2000 ETF",
+  "sector": "Index ETF",
+  "kind": "etf"
+ },
+ {
+  "symbol": "DIA",
+  "name": "SPDR Dow Jones Industrial Average ETF",
+  "sector": "Index ETF",
+  "kind": "etf"
+ },
+ {
+  "symbol": "AAPL",
+  "name": "Apple",
+  "sector": "Technology",
+  "kind": "stock"
+ },
+ {
+  "symbol": "MSFT",
+  "name": "Microsoft",
+  "sector": "Technology",
+  "kind": "stock"
+ },
+ {
+  "symbol": "NVDA",
+  "name": "NVIDIA",
+  "sector": "Technology",
+  "kind": "stock"
+ },
+ {
+  "symbol": "AVGO",
+  "name": "Broadcom",
+  "sector": "Technology",
+  "kind": "stock"
+ },
+ {
+  "symbol": "AMD",
+  "name": "Advanced Micro Devices",
+  "sector": "Technology",
+  "kind": "stock"
+ },
+ {
+  "symbol": "ORCL",
+  "name": "Oracle",
+  "sector": "Technology",
+  "kind": "stock"
+ },
+ {
+  "symbol": "CRM",
+  "name": "Salesforce",
+  "sector": "Technology",
+  "kind": "stock"
+ },
+ {
+  "symbol": "ADBE",
+  "name": "Adobe",
+  "sector": "Technology",
+  "kind": "stock"
+ },
+ {
+  "symbol": "INTC",
+  "name": "Intel",
+  "sector": "Technology",
+  "kind": "stock"
+ },
+ {
+  "symbol": "GOOGL",
+  "name": "Alphabet",
+  "sector": "Communication",
+  "kind": "stock"
+ },
+ {
+  "symbol": "META",
+  "name": "Meta Platforms",
+  "sector": "Communication",
+  "kind": "stock"
+ },
+ {
+  "symbol": "NFLX",
+  "name": "Netflix",
+  "sector": "Communication",
+  "kind": "stock"
+ },
+ {
+  "symbol": "DIS",
+  "name": "Walt Disney",
+  "sector": "Communication",
+  "kind": "stock"
+ },
+ {
+  "symbol": "AMZN",
+  "name": "Amazon",
+  "sector": "Consumer Discretionary",
+  "kind": "stock"
+ },
+ {
+  "symbol": "TSLA",
+  "name": "Tesla",
+  "sector": "Consumer Discretionary",
+  "kind": "stock"
+ },
+ {
+  "symbol": "HD",
+  "name": "Home Depot",
+  "sector": "Consumer Discretionary",
+  "kind": "stock"
+ },
+ {
+  "symbol": "MCD",
+  "name": "McDonald's",
+  "sector": "Consumer Discretionary",
+  "kind": "stock"
+ },
+ {
+  "symbol": "NKE",
+  "name": "Nike",
+  "sector": "Consumer Discretionary",
+  "kind": "stock"
+ },
+ {
+  "symbol": "WMT",
+  "name": "Walmart",
+  "sector": "Consumer Staples",
+  "kind": "stock"
+ },
+ {
+  "symbol": "COST",
+  "name": "Costco",
+  "sector": "Consumer Staples",
+  "kind": "stock"
+ },
+ {
+  "symbol": "PG",
+  "name": "Procter & Gamble",
+  "sector": "Consumer Staples",
+  "kind": "stock"
+ },
+ {
+  "symbol": "KO",
+  "name": "Coca-Cola",
+  "sector": "Consumer Staples",
+  "kind": "stock"
+ },
+ {
+  "symbol": "JPM",
+  "name": "JPMorgan Chase",
+  "sector": "Financials",
+  "kind": "stock"
+ },
+ {
+  "symbol": "BAC",
+  "name": "Bank of America",
+  "sector": "Financials",
+  "kind": "stock"
+ },
+ {
+  "symbol": "GS",
+  "name": "Goldman Sachs",
+  "sector": "Financials",
+  "kind": "stock"
+ },
+ {
+  "symbol": "V",
+  "name": "Visa",
+  "sector": "Financials",
+  "kind": "stock"
+ },
+ {
+  "symbol": "UNH",
+  "name": "UnitedHealth",
+  "sector": "Health Care",
+  "kind": "stock"
+ },
+ {
+  "symbol": "JNJ",
+  "name": "Johnson & Johnson",
+  "sector": "Health Care",
+  "kind": "stock"
+ },
+ {
+  "symbol": "LLY",
+  "name": "Eli Lilly",
+  "sector": "Health Care",
+  "kind": "stock"
+ },
+ {
+  "symbol": "PFE",
+  "name": "Pfizer",
+  "sector": "Health Care",
+  "kind": "stock"
+ },
+ {
+  "symbol": "MRK",
+  "name": "Merck",
+  "sector": "Health Care",
+  "kind": "stock"
+ },
+ {
+  "symbol": "XOM",
+  "name": "Exxon Mobil",
+  "sector": "Energy",
+  "kind": "stock"
+ },
+ {
+  "symbol": "CVX",
+  "name": "Chevron",
+  "sector": "Energy",
+  "kind": "stock"
+ },
+ {
+  "symbol": "COP",
+  "name": "ConocoPhillips",
+  "sector": "Energy",
+  "kind": "stock"
+ },
+ {
+  "symbol": "CAT",
+  "name": "Caterpillar",
+  "sector": "Industrials",
+  "kind": "stock"
+ },
+ {
+  "symbol": "BA",
+  "name": "Boeing",
+  "sector": "Industrials",
+  "kind": "stock"
+ },
+ {
+  "symbol": "GE",
+  "name": "GE Aerospace",
+  "sector": "Industrials",
+  "kind": "stock"
+ },
+ {
+  "symbol": "UPS",
+  "name": "United Parcel Service",
+  "sector": "Industrials",
+  "kind": "stock"
+ },
+ {
+  "symbol": "NEE",
+  "name": "NextEra Energy",
+  "sector": "Utilities",
+  "kind": "stock"
+ },
+ {
+  "symbol": "LIN",
+  "name": "Linde",
+  "sector": "Materials",
+  "kind": "stock"
+ }
+]

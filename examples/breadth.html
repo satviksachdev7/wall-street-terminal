@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111418">
+<meta name="robots" content="noindex">
+<title>Breadth | Wall Street Terminal</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 12l4-5 3 3 6-8' fill='none' stroke='%23e0a526' stroke-width='2'/%3E%3C/svg%3E">
+
+<style>:root {
+  color-scheme: dark;
+  --page: #111418; --surface: #191c21; --raised: #23272e; --line: #30353d;
+  --text: #ecebe6; --muted: #a3a8b0; --amber: #e8ab2e;
+  --s1: #338ced; --s2: #e76624; --s3: #00a888;
+  --up: #3fc454; --down: #f37a7a;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text); font: 15px/1.45 var(--sans); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+main:focus { outline: none; }
+h1 { font-size: 22px; margin: 0; line-height: 1.25; }
+h2 { font-size: 15px; margin: 0 0 10px; }
+.muted { color: var(--muted); } .small { font-size: 13px; }
+.up { color: var(--up); } .down { color: var(--down); }
+
+header { display: flex; align-items: center; gap: 8px 20px; flex-wrap: wrap; padding: 10px 16px 0; background: var(--surface); }
+.brand { font-weight: 650; color: var(--amber); text-decoration: none; white-space: nowrap; }
+#jump { margin-left: auto; }
+nav { display: flex; order: 3; width: 100%; border-bottom: 1px solid var(--line); margin: 0 -16px; padding: 0 8px; width: calc(100% + 32px); }
+nav a { padding: 11px 10px; text-decoration: none; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+nav a[aria-current] { color: var(--text); border-color: var(--amber); }
+
+input, select, button { font: inherit; font-size: 16px; color: var(--text); background: var(--raised); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; min-height: 42px; }
+#jump-input { width: 138px; min-height: 36px; padding: 5px 10px; }
+button { cursor: pointer; }
+button:hover { border-color: var(--muted); }
+button.primary { background: var(--amber); border-color: var(--amber); color: #17130a; font-weight: 600; }
+
+#macro { display: flex; overflow-x: auto; background: var(--surface); border-bottom: 1px solid var(--line); }
+.macro { flex: 1 0 auto; padding: 8px 16px; border-right: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.macro b { font-size: 17px; margin-right: 6px; }
+.macro div { white-space: nowrap; }
+#source { margin: 0; padding: 6px 16px; font-size: 13px; color: var(--muted); }
+#source.synthetic { color: var(--amber); }
+
+main { max-width: 1160px; margin: 0 auto; padding: 14px 16px 48px; }
+main.loading { opacity: .5; }
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-bottom: 14px; }
+.head .right { margin-left: auto; }
+.grid { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+.card { background: var(--surface); border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; min-width: 0; }
+.grid > .card { margin: 0; } .grid { margin-bottom: 14px; }
+.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tile { text-decoration: none; display: block; }
+a.tile:hover { background: var(--raised); }
+.tile .value { font-size: 23px; font-weight: 600; line-height: 1.3; }
+.tile svg { display: block; width: 100%; height: 34px; margin-top: 6px; }
+
+.score { display: flex; align-items: baseline; gap: 12px; }
+.score .value { font-size: 52px; font-weight: 650; line-height: 1.05; }
+.score .label { font-size: 19px; }
+.meter { position: relative; height: 10px; border-radius: 5px; background: #0f3767; margin: 12px 0 4px; }
+.meter i { position: absolute; inset: 0 auto 0 0; background: var(--s1); border-radius: 5px; }
+.ends { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); }
+.bar { height: 6px; border-radius: 3px; background: #0f3767; min-width: 48px; }
+.bar i { display: block; height: 100%; background: var(--s1); border-radius: 3px; }
+
+.scroll { overflow-x: auto; margin: 0 -16px; padding: 0 16px; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 8px 0 8px 14px; border-top: 1px solid var(--line); white-space: nowrap; }
+thead th { color: var(--muted); font-weight: 500; font-size: 13px; border-top: 0; vertical-align: bottom; }
+th:first-child, td:first-child { text-align: left; padding-left: 0; }
+.wrap { white-space: normal; min-width: 90px; }
+thead th.wrap { max-width: 120px; }
+td .sym { font-weight: 600; text-decoration-color: var(--muted); text-underline-offset: 3px; display: inline-block; padding: 3px 0; }
+tbody tr:hover { background: var(--raised); }
+td button { min-height: 34px; padding: 3px 10px; font-size: 14px; }
+
+form.rule { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+form.rule label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+form.rule input { width: 110px; }
+.ranges { display: flex; gap: 6px; margin-bottom: 8px; }
+.ranges button { min-height: 36px; padding: 4px 12px; font-size: 14px; }
+.ranges button[aria-pressed=true] { background: var(--text); border-color: var(--text); color: var(--page); }
+
+.chart { position: relative; touch-action: pan-y; }
+.chart svg { display: block; width: 100%; overflow: visible; }
+.chart text { fill: var(--muted); font: 12px var(--sans); font-variant-numeric: tabular-nums; }
+.gridline { stroke: var(--line); }
+.cross { stroke: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+.key { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+.tip { position: absolute; top: 4px; pointer-events: none; background: var(--raised); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tip[hidden] { display: none; }
+details { margin-top: 10px; } summary { cursor: pointer; color: var(--muted); font-size: 13px; padding: 6px 0; }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; margin: 0; }
+.stats div { display: flex; justify-content: space-between; gap: 8px; border-top: 1px solid var(--line); padding: 7px 0; }
+.stats dt { color: var(--muted); } .stats dd { margin: 0; font-variant-numeric: tabular-nums; }
+.error { border-left: 3px solid var(--down); }
+
+@media (max-width: 480px) {
+  .stats { grid-template-columns: minmax(0, 1fr); }
+  .macro { flex: 1 1 0; min-width: 84px; padding: 8px 4px 8px 10px; }
+  .macro b { font-size: 16px; margin: 0; } .macro .small { font-size: 12px; }
+  .wide { display: none; }
+  th, td { padding-left: 10px; font-size: 14px; }
+  .head .right { margin-left: 0; }
+}
+@media (min-width: 760px) {
+  .four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+</style></head>
+<body>
+<header>
+  <a class="brand" href="#/">Wall Street Terminal</a>
+  <form id="jump" role="search">
+    <input id="jump-input" list="tickers" placeholder="Go to ticker" aria-label="Go to ticker" autocomplete="off" autocapitalize="characters" spellcheck="false" style="">
+    
+  </form>
+  <nav aria-label="Pages">
+    <a href="#/" data-page="">Overview</a><a href="#/breadth" data-page="breadth" aria-current="page">Breadth</a><a href="#/screener" data-page="screener">Screener</a><a href="#/watchlist" data-page="watchlist">Watchlist</a>
+  </nav>
+</header>
+<section id="macro" aria-label="Macro series"><div class="macro" title="FRED series FEDFUNDS"><div class="muted small">Fed funds</div>
+    <div><b>3.14%</b></div><div class="muted small">−0.13 in 1 mo</div>
+    <div class="muted small">Nov 2026</div></div><div class="macro" title="FRED series DGS2"><div class="muted small">2Y Treasury</div>
+    <div><b>3.49%</b></div><div class="muted small">+0.13 in 1 mo</div>
+    <div class="muted small">Dec 24</div></div><div class="macro" title="FRED series DGS10"><div class="muted small">10Y Treasury</div>
+    <div><b>4.16%</b></div><div class="muted small">+0.03 in 1 mo</div>
+    <div class="muted small">Dec 24</div></div><div class="macro" title="FRED series CPIAUCSL"><div class="muted small">CPI, YoY</div>
+    <div><b>2.55%</b></div><div class="muted small">+0.03 in 1 mo</div>
+    <div class="muted small">Nov 2026</div></div></section>
+<p id="source" class="synthetic">Synthetic sample data, not real market prices</p>
+<main id="main" tabindex="-1" class="">
+    <div class="head"><h1>Breadth</h1><span class="muted small">40 bundled stocks, index ETFs excluded. Close, Dec 24, 2026</span></div>
+    <div class="grid four"><div class="card tile"><div class="muted">Above 20-day average</div><div class="value">32.5%</div><div class="muted small">13 of 40 stocks</div></div><div class="card tile"><div class="muted">Above 50-day average</div><div class="value">47.5%</div><div class="muted small">19 of 40 stocks</div></div><div class="card tile"><div class="muted">Above 200-day average</div><div class="value">52.5%</div><div class="muted small">21 of 40 stocks</div></div>
+      <div class="card tile"><div class="muted">Up / down on the day</div><div class="value">18 / 22</div><div class="muted small">0 unchanged</div></div></div>
+    <div class="card"><h2>Share of stocks above their average, past year</h2><div id="chart"><div class="legend"><span><i class="key" style="background:var(--s1)"></i>Above 50-day</span><span><i class="key" style="background:var(--s2)"></i>Above 200-day</span></div>
+    <div class="chart" tabindex="0" role="img" aria-label="Percent of stocks above their 50-day and 200-day averages. Use left and right arrow keys to read values."><svg height="284"><line class="gridline" x1="8" x2="286" y1="260" y2="260"></line><text x="294" y="264">0%</text><line class="gridline" x1="8" x2="286" y1="209.60000000000002" y2="209.60000000000002"></line><text x="294" y="213.60000000000002">20%</text><line class="gridline" x1="8" x2="286" y1="159.2" y2="159.2"></line><text x="294" y="163.2">40%</text><line class="gridline" x1="8" x2="286" y1="108.80000000000001" y2="108.80000000000001"></line><text x="294" y="112.80000000000001">60%</text><line class="gridline" x1="8" x2="286" y1="58.400000000000006" y2="58.400000000000006"></line><text x="294" y="62.400000000000006">80%</text><line class="gridline" x1="8" x2="286" y1="8" y2="8"></line><text x="294" y="12">100%</text><text x="13.53784860557769" y="278">Jan ’26</text><text x="81.0996015936255" y="278">Apr ’26</text><text x="149.76892430278883" y="278">Jul ’26</text><text x="220.65338645418328" y="278">Oct ’26</text><path d="M8.0 71.0L9.1 58.4L10.2 64.7L11.3 64.7L12.4 52.1L13.5 52.1L14.6 58.4L15.8 45.8L16.9 52.1L18.0 52.1L19.1 52.1L20.2 58.4L21.3 64.7L22.4 64.7L23.5 58.4L24.6 58.4L25.7 58.4L26.8 71.0L27.9 77.3L29.0 77.3L30.2 77.3L31.3 89.9L32.4 89.9L33.5 96.2L34.6 102.5L35.7 108.8L36.8 115.1L37.9 96.2L39.0 96.2L40.1 96.2L41.2 108.8L42.3 108.8L43.4 108.8L44.5 121.4L45.7 115.1L46.8 121.4L47.9 134.0L49.0 134.0L50.1 140.3L51.2 121.4L52.3 121.4L53.4 127.7L54.5 140.3L55.6 140.3L56.7 140.3L57.8 127.7L58.9 134.0L60.1 127.7L61.2 115.1L62.3 115.1L63.4 102.5L64.5 121.4L65.6 108.8L66.7 102.5L67.8 89.9L68.9 96.2L70.0 89.9L71.1 89.9L72.2 77.3L73.3 83.6L74.5 77.3L75.6 89.9L76.7 64.7L77.8 64.7L78.9 71.0L80.0 71.0L81.1 77.3L82.2 83.6L83.3 96.2L84.4 96.2L85.5 89.9L86.6 89.9L87.7 83.6L88.9 89.9L90.0 89.9L91.1 102.5L92.2 96.2L93.3 89.9L94.4 96.2L95.5 96.2L96.6 102.5L97.7 102.5L98.8 89.9L99.9 102.5L101.0 102.5L102.1 96.2L103.3 89.9L104.4 96.2L105.5 96.2L106.6 96.2L107.7 102.5L108.8 108.8L109.9 108.8L111.0 108.8L112.1 115.1L113.2 102.5L114.3 102.5L115.4 96.2L116.5 102.5L117.6 102.5L118.8 108.8L119.9 102.5L121.0 102.5L122.1 89.9L123.2 115.1L124.3 102.5L125.4 102.5L126.5 102.5L127.6 102.5L128.7 102.5L129.8 102.5L130.9 102.5L132.0 102.5L133.2 102.5L134.3 102.5L135.4 102.5L136.5 115.1L137.6 115.1L138.7 115.1L139.8 121.4L140.9 115.1L142.0 121.4L143.1 127.7L144.2 121.4L145.3 115.1L146.4 127.7L147.6 102.5L148.7 108.8L149.8 96.2L150.9 121.4L152.0 108.8L153.1 127.7L154.2 108.8L155.3 102.5L156.4 108.8L157.5 89.9L158.6 89.9L159.7 108.8L160.8 134.0L162.0 127.7L163.1 108.8L164.2 140.3L165.3 140.3L166.4 127.7L167.5 127.7L168.6 121.4L169.7 121.4L170.8 115.1L171.9 127.7L173.0 140.3L174.1 140.3L175.2 140.3L176.4 152.9L177.5 152.9L178.6 146.6L179.7 171.8L180.8 165.5L181.9 159.2L183.0 159.2L184.1 165.5L185.2 171.8L186.3 159.2L187.4 165.5L188.5 140.3L189.6 127.7L190.7 121.4L191.9 127.7L193.0 127.7L194.1 134.0L195.2 127.7L196.3 134.0L197.4 140.3L198.5 134.0L199.6 140.3L200.7 134.0L201.8 127.7L202.9 127.7L204.0 127.7L205.1 115.1L206.3 108.8L207.4 115.1L208.5 108.8L209.6 102.5L210.7 108.8L211.8 102.5L212.9 115.1L214.0 134.0L215.1 127.7L216.2 127.7L217.3 134.0L218.4 115.1L219.5 115.1L220.7 115.1L221.8 127.7L222.9 140.3L224.0 140.3L225.1 134.0L226.2 127.7L227.3 134.0L228.4 140.3L229.5 140.3L230.6 121.4L231.7 115.1L232.8 121.4L233.9 127.7L235.1 102.5L236.2 121.4L237.3 115.1L238.4 121.4L239.5 115.1L240.6 121.4L241.7 121.4L242.8 115.1L243.9 108.8L245.0 115.1L246.1 121.4L247.2 108.8L248.3 96.2L249.5 108.8L250.6 102.5L251.7 108.8L252.8 115.1L253.9 108.8L255.0 108.8L256.1 96.2L257.2 102.5L258.3 102.5L259.4 89.9L260.5 89.9L261.6 89.9L262.7 108.8L263.8 108.8L265.0 89.9L266.1 108.8L267.2 115.1L268.3 108.8L269.4 115.1L270.5 121.4L271.6 115.1L272.7 121.4L273.8 121.4L274.9 134.0L276.0 121.4L277.1 115.1L278.2 102.5L279.4 108.8L280.5 108.8L281.6 127.7L282.7 134.0L283.8 121.4L284.9 121.4L286.0 127.7" fill="none" stroke="var(--s2)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path><path d="M8.0 71.0L9.1 71.0L10.2 64.7L11.3 77.3L12.4 33.2L13.5 52.1L14.6 58.4L15.8 52.1L16.9 52.1L18.0 52.1L19.1 39.5L20.2 58.4L21.3 52.1L22.4 64.7L23.5 71.0L24.6 71.0L25.7 77.3L26.8 83.6L27.9 77.3L29.0 115.1L30.2 115.1L31.3 146.6L32.4 165.5L33.5 165.5L34.6 184.4L35.7 203.3L36.8 209.6L37.9 190.7L39.0 184.4L40.1 190.7L41.2 184.4L42.3 203.3L43.4 197.0L44.5 203.3L45.7 203.3L46.8 203.3L47.9 215.9L49.0 209.6L50.1 215.9L51.2 215.9L52.3 209.6L53.4 203.3L54.5 209.6L55.6 215.9L56.7 215.9L57.8 197.0L58.9 209.6L60.1 178.1L61.2 165.5L62.3 159.2L63.4 140.3L64.5 152.9L65.6 134.0L66.7 115.1L67.8 108.8L68.9 108.8L70.0 115.1L71.1 83.6L72.2 89.9L73.3 77.3L74.5 71.0L75.6 71.0L76.7 58.4L77.8 45.8L78.9 58.4L80.0 45.8L81.1 83.6L82.2 83.6L83.3 83.6L84.4 89.9L85.5 102.5L86.6 96.2L87.7 89.9L88.9 102.5L90.0 108.8L91.1 140.3L92.2 134.0L93.3 127.7L94.4 121.4L95.5 115.1L96.6 121.4L97.7 115.1L98.8 108.8L99.9 140.3L101.0 146.6L102.1 127.7L103.3 127.7L104.4 134.0L105.5 121.4L106.6 134.0L107.7 127.7L108.8 108.8L109.9 115.1L111.0 121.4L112.1 127.7L113.2 146.6L114.3 127.7L115.4 108.8L116.5 121.4L117.6 127.7L118.8 134.0L119.9 146.6L121.0 121.4L122.1 108.8L123.2 140.3L124.3 127.7L125.4 134.0L126.5 102.5L127.6 121.4L128.7 134.0L129.8 134.0L130.9 121.4L132.0 127.7L133.2 115.1L134.3 121.4L135.4 146.6L136.5 127.7L137.6 127.7L138.7 140.3L139.8 165.5L140.9 171.8L142.0 178.1L143.1 171.8L144.2 171.8L145.3 159.2L146.4 159.2L147.6 108.8L148.7 108.8L149.8 108.8L150.9 115.1L152.0 108.8L153.1 127.7L154.2 108.8L155.3 108.8L156.4 127.7L157.5 83.6L158.6 108.8L159.7 152.9L160.8 184.4L162.0 178.1L163.1 165.5L164.2 178.1L165.3 171.8L166.4 152.9L167.5 134.0L168.6 146.6L169.7 152.9L170.8 127.7L171.9 146.6L173.0 165.5L174.1 171.8L175.2 146.6L176.4 178.1L177.5 171.8L178.6 178.1L179.7 197.0L180.8 190.7L181.9 190.7L183.0 184.4L184.1 178.1L185.2 197.0L186.3 184.4L187.4 165.5L188.5 165.5L189.6 146.6L190.7 134.0L191.9 140.3L193.0 127.7L194.1 127.7L195.2 127.7L196.3 134.0L197.4 127.7L198.5 127.7L199.6 121.4L200.7 134.0L201.8 121.4L202.9 127.7L204.0 115.1L205.1 102.5L206.3 102.5L207.4 102.5L208.5 108.8L209.6 115.1L210.7 121.4L211.8 108.8L212.9 121.4L214.0 127.7L215.1 121.4L216.2 115.1L217.3 121.4L218.4 102.5L219.5 121.4L220.7 121.4L221.8 140.3L222.9 140.3L224.0 146.6L225.1 159.2L226.2 146.6L227.3 159.2L228.4 152.9L229.5 159.2L230.6 127.7L231.7 127.7L232.8 146.6L233.9 134.0L235.1 121.4L236.2 121.4L237.3 115.1L238.4 102.5L239.5 89.9L240.6 115.1L241.7 102.5L242.8 83.6L243.9 52.1L245.0 77.3L246.1 83.6L247.2 77.3L248.3 58.4L249.5 52.1L250.6 45.8L251.7 58.4L252.8 64.7L253.9 71.0L255.0 71.0L256.1 77.3L257.2 83.6L258.3 77.3L259.4 64.7L260.5 58.4L261.6 71.0L262.7 83.6L263.8 83.6L265.0 77.3L266.1 96.2L267.2 108.8L268.3 108.8L269.4 115.1L270.5 127.7L271.6 108.8L272.7 115.1L273.8 127.7L274.9 134.0L276.0 115.1L277.1 115.1L278.2 115.1L279.4 121.4L280.5 134.0L281.6 127.7L282.7 152.9L283.8 165.5L284.9 171.8L286.0 140.3" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path><g class="hover"></g></svg><div class="tip" hidden=""></div></div></div>
+      </div>
+    <div class="grid two"><div class="card"><h2>Above 50-day average, by sector</h2><table><tbody><tr><td class="wrap">Materials</td><td>1 of 1</td><td style="width:35%"><div class="bar"><i style="width:100%"></i></div></td></tr><tr><td class="wrap">Financials</td><td>3 of 4</td><td style="width:35%"><div class="bar"><i style="width:75%"></i></div></td></tr><tr><td class="wrap">Energy</td><td>2 of 3</td><td style="width:35%"><div class="bar"><i style="width:66.7%"></i></div></td></tr><tr><td class="wrap">Technology</td><td>6 of 9</td><td style="width:35%"><div class="bar"><i style="width:66.7%"></i></div></td></tr><tr><td class="wrap">Communication</td><td>2 of 4</td><td style="width:35%"><div class="bar"><i style="width:50%"></i></div></td></tr><tr><td class="wrap">Consumer Staples</td><td>2 of 4</td><td style="width:35%"><div class="bar"><i style="width:50%"></i></div></td></tr><tr><td class="wrap">Consumer Discretionary</td><td>2 of 5</td><td style="width:35%"><div class="bar"><i style="width:40%"></i></div></td></tr><tr><td class="wrap">Health Care</td><td>1 of 5</td><td style="width:35%"><div class="bar"><i style="width:20%"></i></div></td></tr><tr><td class="wrap">Industrials</td><td>0 of 4</td><td style="width:35%"><div class="bar"><i style="width:0%"></i></div></td></tr><tr><td class="wrap">Utilities</td><td>0 of 1</td><td style="width:35%"><div class="bar"><i style="width:0%"></i></div></td></tr></tbody></table></div>
+    <div class="card"><h2>52-week closing extremes</h2><table><tbody><tr><td>Stocks at a new high</td><td>1</td></tr><tr><td>Stocks at a new low</td><td>2</td></tr></tbody></table></div></div></main>
+
+
+
+
+</body></html>

@@ -1,0 +1,83 @@
+{
+ "localStorage": {
+  "wst.watchlist.v1": [
+   "NVDA",
+   "JPM",
+   "SPY"
+  ]
+ },
+ "quotes": {
+  "quotes": [
+   {
+    "symbol": "NVDA",
+    "name": "NVIDIA",
+    "sector": "Technology",
+    "kind": "stock",
+    "date": "2026-12-24",
+    "price": 187.68,
+    "change": -2.28,
+    "chg_1d": -1.2,
+    "chg_5d": 1.66,
+    "chg_21d": 3.91,
+    "chg_63d": 33.3,
+    "chg_252d": 28.07,
+    "volume": 72952229,
+    "avg_volume": 158029052,
+    "rel_volume": 0.46,
+    "sma20": 179.95,
+    "dist_sma20": 4.3,
+    "sma50": 175.43,
+    "dist_sma50": 6.98,
+    "sma200": 137.55,
+    "dist_sma200": 36.44
+   },
+   {
+    "symbol": "JPM",
+    "name": "JPMorgan Chase",
+    "sector": "Financials",
+    "kind": "stock",
+    "date": "2026-12-24",
+    "price": 325.85,
+    "change": 6.06,
+    "chg_1d": 1.89,
+    "chg_5d": -2.86,
+    "chg_21d": -5.15,
+    "chg_63d": -8.55,
+    "chg_252d": 22.92,
+    "volume": 3449721,
+    "avg_volume": 8177932,
+    "rel_volume": 0.42,
+    "sma20": 333.56,
+    "dist_sma20": -2.31,
+    "sma50": 337.18,
+    "dist_sma50": -3.36,
+    "sma200": 319.78,
+    "dist_sma200": 1.9
+   },
+   {
+    "symbol": "SPY",
+    "name": "SPDR S&P 500 ETF",
+    "sector": "Index ETF",
+    "kind": "etf",
+    "date": "2026-12-24",
+    "price": 690.65,
+    "change": 0.74,
+    "chg_1d": 0.11,
+    "chg_5d": -0.58,
+    "chg_21d": -0.17,
+    "chg_63d": 5.34,
+    "chg_252d": 7.15,
+    "volume": 24714921,
+    "avg_volume": 62227794,
+    "rel_volume": 0.4,
+    "sma20": 691.06,
+    "dist_sma20": -0.06,
+    "sma50": 681.74,
+    "dist_sma50": 1.31,
+    "sma200": 657.68,
+    "dist_sma200": 5.01
+   }
+  ],
+  "unknown": []
+ }
+}
