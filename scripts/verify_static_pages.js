@@ -20,7 +20,7 @@ async function tour(browser, base) {
     await page.goto("about:blank");
     await page.goto(base + hash);
     await settled();
-    html[hash] = await page.evaluate(() => ["#macro", "#source", "#tickers", "main"].map((s) => document.querySelector(s).outerHTML).join("\n"));
+    html[hash] = await page.evaluate(() => ["#macro", "#source", "#quality", "#tickers", "main"].map((s) => document.querySelector(s).outerHTML).join("\n"));
     assert((await page.textContent("#source")).startsWith("Synthetic sample data"), `${hash}: no sample-data label`);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${hash}: scrolls sideways`);
   }

@@ -225,7 +225,7 @@
       }) };
     }
     meta() {
-      return { ...this.source.provider, as_of: this.asOf,
+      return { ...this.source.provider, as_of: this.asOf, quality: this.source.quality,
         instruments: [...this.instruments.values()].map(({ symbol, name, kind }) => ({ symbol, name, kind })),
         fields: Object.entries(FIELDS).map(([id, [label, unit]]) => ({ id, label, unit })) };
     }
@@ -259,6 +259,8 @@
     }
     if (route.startsWith("stock/")) {
       const symbol = decodeURIComponent(route.slice(6)).toUpperCase();
+      const held = market.source.quality.withheld.find((x) => x.symbol === symbol);
+      if (held) throw new Error(`${symbol} is withheld by the data check: ${held.reason}`);
       if (!market.instruments.has(symbol)) throw new Error(`unknown ticker: ${symbol.slice(0, 20)}`);
       return market.stock(symbol);
     }

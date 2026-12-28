@@ -1,6 +1,8 @@
 """Pure calculations on top of a DataProvider. No I/O and no HTTP here."""
 import math
 
+from terminal.quality import DataError, check
+
 INDEXES = ("SPY", "QQQ", "IWM", "DIA")
 AVERAGES = (20, 50, 200)
 YEAR = 252  # trading days
@@ -54,13 +56,22 @@ class Market:
 
     def __init__(self, provider):
         self.provider = provider
-        self.instruments = {i.symbol: i for i in provider.instruments()}
+        everything = {i.symbol: i for i in provider.instruments()}
+        bars = {s: provider.bars(s) for s in everything}
+        self.as_of, withheld, warnings = check(bars)
+        self.quality = {"checked": len(everything), "withheld": withheld, "warnings": warnings}
+        self.withheld = {x["symbol"]: x["reason"] for x in withheld}
+        self.instruments = {s: i for s, i in everything.items() if s not in self.withheld}
+        for s in INDEXES:  # the gauge and overview are wrong without all four, so stop instead
+            if s not in self.instruments:
+                raise DataError(f"{s} is required: {self.withheld.get(s, 'not in the data source')}")
         self.stocks = [s for s, i in self.instruments.items() if i.kind == "stock"]
-        self.data = {s: provider.bars(s) for s in self.instruments}
+        if not self.stocks:
+            raise DataError("no stock has usable data")
+        self.data = {s: bars[s] for s in self.instruments}
         self.avg = {s: {n: sma([b.close for b in bars], n) for n in AVERAGES}
                     for s, bars in self.data.items()}
         self.quotes = {s: self._quote(s) for s in self.instruments}
-        self.as_of = max(b[-1].date for b in self.data.values())
         self.history = self._breadth_history()
 
     # ---- per ticker -------------------------------------------------------

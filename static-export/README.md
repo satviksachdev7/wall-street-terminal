@@ -18,7 +18,7 @@ A public host makes the app visible to anyone with the address. The watchlist st
 |---|---|
 | `index.html`, `style.css` | Generated from `static/` |
 | `app.js` | Generated from `static/app.js`. Only `get()` differs: it calls `analytics.js`, not the server |
-| `data.js` | Generated from `data/sample/`: `bars.csv`, `macro.json` and `universe.json` as JSON inside a script |
+| `data.js` | Generated from `data/sample/`: `bars.csv`, `macro.json` and `universe.json` as JSON inside a script, plus the result of the data check, which runs at build time |
 | `analytics.js` | **Written by hand.** A port of `terminal/analytics.py` and the API routes in `app.py` |
 
 The data is a script because browsers block pages opened from disk from loading `.json` files.
@@ -45,4 +45,4 @@ If you change a formula in `terminal/analytics.py`, make the same change in `ana
 | `node scripts/verify_static_export.js` | Every API response matches `app.py` exactly: all 44 stock pages, 96 screens, overview, breadth, macro, watchlist quotes and error messages | Python, Node 18+ |
 | `node scripts/verify_static_pages.js` | Pages render the same HTML as `app.py` at phone size, both from disk and from a static host, and the watchlist persists | Also Playwright (setup is in `FLOWS.md`) |
 
-Last result of the exact comparison: 159 responses, 246,059 values, all identical.
+Last result of the exact comparison: 159 responses, 246,060 values, all identical.

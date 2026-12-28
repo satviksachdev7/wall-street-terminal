@@ -11,6 +11,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 from terminal.analytics import FIELDS, Market
 from terminal.providers import PROVIDERS
+from terminal.quality import DataError
 
 STATIC = Path(__file__).resolve().parent / "static"
 # Fixed list of served files, so a request path never reaches the file system.
@@ -36,6 +37,7 @@ def api(market, path, query):
     if path == "/api/meta":
         p = market.provider
         return {"provider": p.name, "synthetic": p.synthetic, "description": p.description, "as_of": market.as_of,
+                "quality": market.quality,
                 "instruments": [{"symbol": i.symbol, "name": i.name, "kind": i.kind}
                                 for i in market.instruments.values()],
                 "fields": [{"id": k, "label": label, "unit": unit} for k, (label, unit) in FIELDS.items()]}
@@ -57,6 +59,8 @@ def api(market, path, query):
         return market.quotes_for(list(dict.fromkeys(symbols)))
     if path.startswith("/api/stock/"):
         symbol = unquote(path.removeprefix("/api/stock/")).upper()
+        if symbol in market.withheld:
+            raise ApiError(409, f"{symbol} is withheld by the data check: {market.withheld[symbol]}")
         if symbol not in market.instruments:
             raise ApiError(404, f"unknown ticker: {symbol[:20]}")
         return market.stock(symbol)
@@ -126,12 +130,18 @@ def main():
     p.add_argument("--port", type=int, default=8000)
     p.add_argument("--provider", choices=PROVIDERS, default="sample")
     a = p.parse_args()
-    market = Market(PROVIDERS[a.provider]())
+    try:
+        market = Market(PROVIDERS[a.provider]())
+    except DataError as e:
+        sys.exit(f"Not starting, the data failed its check: {e}")
     try:
         server = ThreadingHTTPServer((a.host, a.port), make_handler(market))
     except OSError as e:
         sys.exit(f"Cannot listen on {a.host}:{a.port} ({e.strerror}). Try: python3 app.py --port {a.port + 1}")
     print(f"Wall Street Terminal | {market.provider.description} | {len(market.instruments)} tickers, as of {market.as_of}")
+    for kind in ("withheld", "warnings"):
+        for x in market.quality[kind]:
+            print(f"  data check, {'withheld' if kind == 'withheld' else 'warning'}: {x['symbol']} {x['reason']}")
     print(f"  this machine:  http://localhost:{a.port}")
     lan = lan_address() if a.host == "0.0.0.0" else None
     if lan:

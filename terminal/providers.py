@@ -51,7 +51,11 @@ class DataProvider(ABC):
 
     @abstractmethod
     def bars(self, symbol: str) -> list[Bar]:
-        """Daily bars, oldest first. KeyError if the symbol is not in the universe."""
+        """Daily bars, oldest first. KeyError if the symbol is not in the universe.
+
+        Prices and volumes must be adjusted for splits. quality.py withholds a ticker that
+        looks unadjusted, but it can only recognise a split, not repair one.
+        """
 
     @abstractmethod
     def macro(self) -> list[MacroSeries]:

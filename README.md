@@ -44,6 +44,7 @@ data/sample/  ->  DataProvider  ->  Market (analytics)  ->  JSON API  ->  browse
 | File | Job |
 |---|---|
 | `terminal/providers.py` | `DataProvider` interface and `SampleProvider` |
+| `terminal/quality.py` | Data check that runs before any calculation |
 | `terminal/analytics.py` | All calculations. No file or network access |
 | `app.py` | Command line, JSON API, static files (Python standard library) |
 | `static/` | Single-page UI in plain JavaScript, with SVG charts and no build step |
@@ -64,11 +65,27 @@ Subclass `DataProvider`, implement three methods, and add the class to `PROVIDER
 
 Leave `synthetic = False` for real data and set `description`, which the UI shows under the macro strip. Only the sample provider exists today.
 
+`bars()` must return prices and volumes adjusted for splits.
+
+### Data check
+
+Every ticker is checked at start-up. The result shows under the macro strip and in `/api/meta`.
+
+| Finding | What happens |
+|---|---|
+| One-day jump that matches a split ratio within 8% | Withheld |
+| Last price not from the date most tickers share | Withheld |
+| Fewer than 3 bars, missing, zero or impossible values, dates out of order | Withheld |
+| Any other one-day move of 30% or more | Kept, with a warning |
+| Missing trading days | Kept, with a warning |
+
+A withheld ticker is left out of every page, screen and breadth count. If SPY, QQQ, IWM or DIA is withheld, the app does not start. A real crash that lands near a split ratio, such as −50%, is withheld too. The check does not notice when the whole feed is old, or a dividend that is not adjusted for.
+
 ### API
 
 | Endpoint | Returns |
 |---|---|
-| `/api/meta` | Data source, tickers, screener measures |
+| `/api/meta` | Data source, data check result, tickers, screener measures |
 | `/api/overview` | Index ETFs, risk gauge, breadth summary |
 | `/api/breadth` | Current breadth, sectors, one-year history |
 | `/api/screener?field=dist_sma50&op=above&value=0` | Matching stocks |

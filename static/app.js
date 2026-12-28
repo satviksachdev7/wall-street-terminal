@@ -224,6 +224,8 @@ async function stock(symbol) {
   } };
 }
 
+const isWithheld = (s) => meta.quality.withheld.some((x) => x.symbol === s);
+
 async function watchlist() {
   const list = watch.list();
   const r = list.length ? await get(`api/quotes?symbols=${encodeURIComponent(list.join(","))}`) : { quotes: [], unknown: [] };
@@ -232,13 +234,13 @@ async function watchlist() {
     <form class="card rule" id="add"><label>Ticker<input name="symbol" list="tickers" required autocomplete="off" autocapitalize="characters" spellcheck="false"></label><button class="primary">Add ticker</button><span id="add-msg" role="status"></span></form>
     <div class="card">${r.quotes.length ? `<div class="scroll"><table><thead><tr><th>Stock</th><th>Price</th><th>1-day</th><th>vs 50-day</th><th></th></tr></thead><tbody>${r.quotes.map((q) => quoteRow(q, `<td>${delta(q.dist_sma50)}</td><td><button data-remove="${esc(q.symbol)}" aria-label="Remove ${esc(q.symbol)}" title="Remove ${esc(q.symbol)}">×</button></td></tr>`)).join("")}</tbody></table></div>`
       : `<p style="margin:0">No tickers yet. Add one above, or from any stock page.</p>`}
-      ${r.unknown.map((s) => `<p>${esc(s)} is not in the current data source. <button data-remove="${esc(s)}">Remove</button></p>`).join("")}</div>`,
+      ${r.unknown.map((s) => `<p>${esc(s)} ${isWithheld(s) ? "is withheld by the data check." : "is not in the current data source."} <button data-remove="${esc(s)}">Remove</button></p>`).join("")}</div>`,
   ready() {
     document.querySelectorAll("[data-remove]").forEach((b) => b.addEventListener("click", () => { watch.remove(b.dataset.remove); render(); }));
     $("#add").addEventListener("submit", async (e) => {
       e.preventDefault();
       const input = e.target.symbol, s = input.value.trim().toUpperCase(), known = meta.instruments.some((i) => i.symbol === s);
-      if (!known || watch.has(s)) { $("#add-msg").textContent = known ? `${s} is already on your list.` : `${s || "That"} is not one of the ${meta.instruments.length} bundled tickers.`; return; }
+      if (!known || watch.has(s)) { $("#add-msg").textContent = known ? `${s} is already on your list.` : isWithheld(s) ? `${s} is withheld by the data check.` : `${s || "That"} is not one of the ${meta.instruments.length} bundled tickers.`; return; }
       watch.add(s); await render(); $("#add input").focus();
     });
   } };
@@ -267,12 +269,21 @@ async function render() {
   if (view.ready) view.ready();
 }
 
+/* One line when every ticker passed the data check, otherwise the list of problems. */
+function qualityNote({ checked, withheld, warnings }) {
+  if (!withheld.length && !warnings.length) return `Data check: all ${checked} tickers passed`;
+  const items = (list, note) => list.map((x) => `<li><b>${esc(x.symbol)}</b> ${note}: ${esc(x.reason)}</li>`).join("");
+  const parts = [withheld.length && `${withheld.length} of ${checked} tickers withheld`, warnings.length && `${warnings.length} warning${warnings.length > 1 ? "s" : ""}`];
+  return `<details open><summary>Data check: ${parts.filter(Boolean).join(", ")}</summary><ul>${items(withheld, "withheld")}${items(warnings, "kept")}</ul></details>`;
+}
+
 async function start() {
   const [m, macro] = await Promise.all([get("api/meta"), get("api/macro")]);
   meta = m;
   $("#tickers").innerHTML = m.instruments.map((i) => `<option value="${esc(i.symbol)}">${esc(i.name)}</option>`).join("");
   $("#source").textContent = m.description;
   $("#source").classList.toggle("synthetic", m.synthetic);
+  $("#quality").innerHTML = qualityNote(m.quality);
   $("#macro").innerHTML = macro.series.map((s) => `<div class="macro" title="FRED series ${esc(s.id)}"><div class="muted small">${esc(s.name)}</div>
     <div><b>${num(s.value)}${esc(s.unit)}</b></div><div class="muted small">${signed(s.change)} in 1 mo</div>
     <div class="muted small">${s.frequency === "monthly" ? `${MONTHS[s.date.slice(5, 7) - 1]} ${s.date.slice(0, 4)}` : day(s.date).split(",")[0]}</div></div>`).join("");

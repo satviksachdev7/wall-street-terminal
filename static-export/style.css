@@ -36,6 +36,9 @@ button.primary { background: var(--amber); border-color: var(--amber); color: #1
 .macro div { white-space: nowrap; }
 #source { margin: 0; padding: 6px 16px; font-size: 13px; color: var(--muted); }
 #source.synthetic { color: var(--amber); }
+#quality { padding: 0 16px; font-size: 13px; color: var(--muted); }
+#quality details { margin: 0; } #quality summary { color: var(--down); }
+#quality ul { margin: 0 0 8px; padding-left: 18px; }
 
 main { max-width: 1160px; margin: 0 auto; padding: 14px 16px 48px; }
 main.loading { opacity: .5; }
